@@ -1,0 +1,297 @@
+
+input {
+  keyboard {
+      xkb {
+          layout "us"
+      }
+      repeat-delay 250
+       repeat-rate 30
+    }
+   touchpad {
+        // off
+        tap
+        natural-scroll
+        accel-speed 0.3
+        scroll-method "edge"
+    }
+    focus-follows-mouse
+}
+
+output "eDP-1" {
+    scale 1.0
+}
+
+
+layout {
+    gaps 2
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    background-color "transparent"
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        off
+    }
+
+    shadow {
+      off
+    }
+
+    border {
+      width 1
+      active-gradient from="#fabd2f" to="#8ec07c" angle=45 in="oklch longer hue"
+      inactive-color "#3c3836"
+    }
+
+    tab-indicator{
+      off
+    }
+}
+
+cursor {
+    // xcursor-theme "Babata-ice-cursor"
+    xcursor-theme "Vimix-white-cursors"
+    xcursor-size 25
+}
+
+animations {
+    workspace-switch {
+        spring damping-ratio=1.4 stiffness=1000 epsilon=0.0001
+    }
+    window-open {
+        duration-ms 200
+        curve "ease-out-expo"
+    }
+    window-close {
+        duration-ms 100
+        curve "ease-out-quad"
+    }
+    config-notification-open-close {
+        spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
+    }
+}
+
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+    opacity 0.9
+}
+
+prefer-no-csd
+
+window-rule {
+    // open-maximized true
+    //
+    draw-border-with-background false
+
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id="mako"
+    open-maximized false
+}
+
+window-rule {
+  match title="WhatsApp Web"
+
+  block-out-from "screencast"
+}
+
+window-rule {
+  match app-id="brave"
+  open-maximized true
+}
+
+overview {
+    // Enable shadows on the workspace cards in overview mode
+    // workspace-shadow {
+    //     on
+    //     softness 40
+    //     spread 10
+    //     offset x=0 y=10
+    //     color "#000000aa" // Dark semi-transparent shadow
+    // }
+    
+    // Give the overview backdrop a distinct background tint
+    backdrop-color "#121216" 
+}
+
+binds {
+    Mod+N { spawn "bash" "/home/yash/.config/niri/scripts/mako-menu.sh"; }
+    Mod+Return { spawn "kitty"; }
+    Mod+W { spawn "wofi" "--show" "drun" "-ni" "--allow-images"; }
+    Mod+Shift+P {spawn "bash" "/home/yash/.config/niri/scripts/powermenu.sh" ;}
+    Mod+Shift+E {spawn "bash" "/home/yash/.config/niri/scripts/emoji-picker.sh";}
+    // Mod { spawn "wofi" "--show" "drun" "-theme ../rofi/drun/theme.rasi" "--allow-images" "-I"; }
+    Mod+Q { close-window; }
+
+    Mod+A { focus-column-left;}
+    Mod+D { focus-column-right; }
+    Mod+S { focus-window-up; }
+    Mod+X { focus-window-down; }
+
+    Mod+Shift+Q { quit; }
+
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Down { focus-window-down; }
+    Mod+Up   { focus-window-up; }
+    
+    Mod+L { spawn "swaylock" "--config" "/home/yash/.config/swaylock/config" "-f"; }
+    Mod+Shift+A { toggle-overview; }
+    Mod+C { spawn "bash" "/home/yash/.config/niri/scripts/toggle-caffeine.sh"; }
+    Mod+Shift+X cooldown-ms=150 { focus-workspace-down; }
+    Mod+Shift+W  cooldown-ms=150 { focus-workspace-up; }
+
+    // Pulls the next window into this column
+    Mod+BracketRight { consume-window-into-column; }
+    
+    // Pushes the focused window out into its own column
+    Mod+BracketLeft { expel-window-from-column; }
+
+    // Mod+F { spawn "sh" "-c" "niri msg action toggle-windowed-fullscreen --id=$(niri msg --json windows | jq '.[] | select( .is_focused == true ) | .id')"; }
+    Mod+F { fullscreen-window; }
+    Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Up { move-window-up; }
+    Mod+Shift+Down { move-window-down; }
+
+
+    Ctrl+Print { screenshot-screen write-to-disk=false; }
+    Alt+Print { screenshot-window write-to-disk=false; }
+
+   
+    Mod+Shift+S { spawn "sh" "-c" "grim -g \"$(slurp)\" - | tee ~/Pictures/Screenshots/$(date +%s).png | wl-copy && notify-send ScreenShot 'Successfully captured screen shot'"; }
+
+    Mod+Minus { set-column-width "-25%"; }
+    Mod+Equal { set-column-width "+25%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+    Mod+P { spawn "bash" "/home/yash/.config/niri/scripts/power-profile.sh"; }
+    Mod+E {spawn "bash" "/home/yash/.config/niri/scripts/niri-open-windows.sh";}
+    Mod+WheelScrollDown cooldown-ms=350 { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=350 { focus-workspace-up; }
+    // Mod+TouchpadScrollDown {;}
+    // Mod+TouchpadScrollDown {;}
+    // Mod+Shift+TouchpadScrollDown {;}
+    // Mod+Shift+TouchpadScrollDown {;}
+    
+    Mod+Shift+F { toggle-window-floating; }
+    // Optional: Center a floating window if it gets lost
+    Mod+Shift+C { center-window; }
+
+    Mod+Shift+BracketLeft  { move-window-to-workspace-up; }
+    Mod+Shift+BracketRight { move-window-to-workspace-down; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "bash" "/home/yash/.config/niri/scripts/volume-osd.sh" "raise"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "bash" "/home/yash/.config/niri/scripts/volume-osd.sh" "lower"; }
+    XF86AudioMute        allow-when-locked=true { spawn "bash" "/home/yash/.config/niri/scripts/volume-osd.sh" "mute"; }
+    XF86MonBrightnessUp  allow-when-locked=true { spawn "bash" "/home/yash/.config/niri/scripts/brightness-osd.sh" "raise"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "bash" "/home/yash/.config/niri/scripts/brightness-osd.sh" "lower"; }
+}
+
+spawn-at-startup "waybar"
+spawn-at-startup "way-edges"
+// spawn-at-startup "swaync"
+spawn-at-startup "mako"
+spawn-at-startup "nm-applet"
+spawn-at-startup "blueman-apple"
+spawn-at-startup "swayosd-server"
+spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/yash/wallpapers/wallpaper11.jpeg"
+spawn-at-startup "eww" "--config" "/home/yash/.config/eww/sidebar/" "daemon"
+
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri"
+// spawn-at-startup "dbus-update-activation-environment" "--all"
+
+spawn-at-startup "swayidle" "-w" \
+    "timeout" "300" "~/.config/niri/scripts/dim-screen.sh" \
+    "resume"  "pkill -SIGTERM -f dim-screen.sh" \
+    "timeout" "306" "swaylock --config ~/.config/swaylock/config -f" \
+    "timeout" "307" "niri msg action power-off-monitors" \
+    "resume" "niri msg action power-on-monitors" \
+    "before-sleep" "swaylock --config ~/.config/swaylock/config -f"
+
+window-rule {
+    match title="WiFi Manager"
+    open-maximized true
+}
+
+window-rule {
+   match app-id="^jetbrains-.*"
+   open-floating false
+   default-column-width { proportion 0.7; }
+}
+
+window-rule{
+  match app-id="studio"
+  open-floating false
+  open-maximized true
+}
+
+// layer-rule {
+//     match namespace="^swaync-notification-window$"
+//     baba-is-float true
+// }
+
+gestures {
+    dnd-edge-view-scroll {
+        trigger-width 1
+        delay-ms 100
+        max-speed 1500
+    }
+   
+    dnd-edge-workspace-switch {
+        trigger-height 1
+        delay-ms 100
+        max-speed 1500
+    }
+   
+    hot-corners {
+        // off
+        top-left
+        // top-right
+        // bottom-left
+        // bottom-right
+    }
+}
+
+recent-windows {
+    // off
+    debounce-ms 750
+
+    open-delay-ms 150
+
+    highlight {
+        active-color "#999999ff"
+        urgent-color "#ff9999ff"
+        padding 30
+        corner-radius 0
+    }
+
+    previews {
+        max-height 480
+        max-scale 0.5
+    }
+
+    binds {
+        Alt+Tab         { next-window; }
+        Alt+Shift+Tab   { previous-window; }
+        Alt+grave       { next-window     filter="app-id"; }
+        Alt+Shift+grave { previous-window filter="app-id"; }
+
+        Mod+Tab         { next-window; }
+        Mod+Shift+Tab   { previous-window; }
+        Mod+grave       { next-window     filter="app-id"; }
+        Mod+Shift+grave { previous-window filter="app-id"; }
+    }
+}

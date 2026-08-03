@@ -1,0 +1,64 @@
+window {
+  margin: 0px;
+  /* Thick border feel using padding + background trick */
+  padding: 3px;
+  border-radius: 10px;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 14px;
+  /* Gruvbox gradient: Red to Orange */
+  background: linear-gradient(45deg, #cc241d, #d65d0e);
+}
+
+#outer-box {
+  margin: 0px;
+  padding: 10px;
+  /* Gruvbox Dark Background (bg0) */
+  background-color: #282828;
+  border-radius: 10px;
+}
+
+#input {
+  all: unset;
+  margin: 10px;
+  padding: 10px;
+  border: 2px solid #3c3836;
+  border-radius: 10px;
+  /* Gruvbox bg1 */
+  background-color: #3c3836;
+  /* Gruvbox fg */
+  color: #ebdbb2;
+  font-weight: bold;
+}
+
+#input:focus {
+  outline: none;
+  /* Focus highlight: Gruvbox Yellow/Gold */
+  border: 2px solid #fabd2f;
+}
+
+#inner-box {
+  margin: 5px;
+  background-color: transparent;
+}
+
+#scroll {
+  margin: 5px;
+  border: none;
+}
+
+#text {
+  margin: 5px;
+  color: #ebdbb2;
+}
+
+#entry:selected {
+  /* Selection: Fade from Gruvbox Green to transparent */
+  background: linear-gradient(to right, #b8bb26, transparent);
+  border-radius: 10px;
+}
+
+#text:selected {
+  /* High contrast text for selection */
+  color: #282828;
+  font-weight: bold;
+}

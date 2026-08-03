@@ -1,0 +1,119 @@
+/* --- Global Styles --- */
+* {
+  font-family: 'JetBrainsMono Nerd Font', 'Inter', sans-serif;
+  font-size: 15px; 
+  font-weight: 600;
+  min-height: 0;
+}
+
+/* --- Waybar Window ---*/
+window#waybar {
+  background-color: #252525; 
+}
+
+/* --- Dark Notion Module Containers ---*/
+#left1, #left2, .modules-center, .modules-right, #mpris {
+  background-color: #191919; /* Notion Dark Background */
+  border: 1px solid #2c2c2c; /* Subtle Dark Border */
+  border-radius: 10px;        /* Curved Square Look */
+  padding: 5px 14px;         /* Increased Padding-Y (5px) and Padding-X (14px) */
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2); 
+  color: #e3e3e3;            /* Soft White Text */
+}
+
+/* --- Workspaces --- */
+#workspaces {
+  background-color: transparent;
+}
+
+#workspaces button {
+  padding: 4px 12px;         /* Added vertical padding to buttons */
+  border-radius: 8px;
+  background-color: #252525; /* Slightly lighter gray for buttons */
+  color: #9b9a97;            /* Muted gray text */
+  transition: all 0.2s ease;
+}
+
+#workspaces button.active {
+  background-color: #37352f; /* Dark highlight */
+  color: #ffffff;
+  border: 1px solid #4d4d4d;
+}
+
+#workspaces button.empty {
+  background-color: transparent;
+  color: #4d4d4d;
+}
+
+#workspaces button:hover {
+  background-color: #2e2e2e;
+  color: #ffffff;
+}
+
+/* --- General Modules --- */
+#tray, #window, #cpu, #clock, #battery, #network, #memory, 
+#backlight, #pulseaudio, #custom-weather, #idle_inhibitor {
+  padding: 0 6px;
+  background-color: transparent;
+}
+
+/* --- Notion-Specific Muted Colors --- */
+#clock {
+  color: #e3e3e3;
+}
+
+#pulseaudio {
+  color: #5297ff; /* Muted Dark Blue */
+}
+
+#battery {
+  color: #ffab00; /* Notion Amber */
+}
+
+#battery.charging {
+  color: #4ade80; /* Notion Green */
+}
+
+#network {
+  color: #b18cfb; /* Notion Purple */
+}
+
+#memory {
+  color: #ff79c6; /* Subtle Pink */
+}
+
+/* --- Tooltip --- */
+tooltip {
+  background: #191919;
+  border: 1px solid #2c2c2c;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+tooltip label {
+  color: #e3e3e3;
+}
+
+/* --- Specific animation Module (Music) --- */
+#mpris {
+  animation: none; /* Removed the harsh blink for a cleaner Notion look */
+  border: 1px solid #37352f;
+}
+
+/* --- Recording Indicator --- */
+#custom-screenrecording-indicator.active {
+  color: #eb5757; /* Notion Red */
+  background-color: rgba(235, 87, 87, 0.1);
+  border-radius: 6px;
+}
+
+#custom-powerbutton {
+    color: #ffffff;
+    border-radius: 8px;       /* Curved square */
+    padding: 0px 5px;
+}
+
+#custom-powerbutton:hover {
+    color: #eb5757;           /* Notion Red icon */
+    border-color: #eb5757;
+}

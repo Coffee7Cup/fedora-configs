@@ -1,0 +1,35 @@
+/* ===== Waybar base theme (Omarchy-style replacement) ===== */
+
+/* Color palette */
+@define-color bg            #0f0f0f;
+@define-color bg-alt        #161616;
+@define-color fg            #eaeaea;
+@define-color fg-muted      #a0a0a0;
+
+@define-color accent        #7aa2f7;
+@define-color success       #9ece6a;
+@define-color warning       #e0af68;
+@define-color critical      #f7768e;
+
+/* Layout variables */
+@define-color border        #1f1f1f;
+@define-color shadow        rgba(0, 0, 0, 0.4);
+
+@define-color workspace-bg  @bg-alt;
+@define-color workspace-fg  @fg;
+
+/* Module-specific defaults */
+@define-color battery-good      @success;
+@define-color battery-warning   @warning;
+@define-color battery-critical  @critical;
+
+@define-color network-online    @accent;
+@define-color network-offline   @critical;
+
+@define-color volume            @accent;
+@define-color clock             @fg;
+
+/* Optional radius & padding helpers */
+* {
+  border-radius: 6px;
+}

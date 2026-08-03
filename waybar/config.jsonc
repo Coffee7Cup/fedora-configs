@@ -1,0 +1,190 @@
+{
+  "layer": "top",
+  "position": "top",
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "height": 30, // Increased slightly for internal breathing room, control actual size via CSS
+  "spacing": 8,
+  "modules-left": [
+    // "custom/separator",
+    // "niri/window",
+    // "custom/separator",
+    // "tray",
+    "cpu",
+    "memory",
+    "pulseaudio",
+    "bluetooth",
+    "battery",
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "custom/backlight",
+    "custom/powermode",
+    "network",
+    "custom/hotspot",
+    "custom/separator",
+    "custom/caffeine",
+    "custom/powerbutton",
+    "custom/swaync",
+  ],
+  "niri/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "default": " ",
+      "active": " ",
+      "urgent": "󰀦 "
+    }
+  },
+  "niri/window": {
+    "format": " {title} ",
+    "max-length": 40
+  },
+  "clock": {
+    "format": "󱑂 {:%I:%M %p}",
+    "format-alt": "󰃭 {:%A, %B %d}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>"
+  },
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 2,
+    "on-click": "kitty --title 'btop' btop "
+  },
+  "memory": {
+    "format": " {used}GB",
+    "interval": 5,
+    "on-click": "kitty --title 'btop' btop "
+  },
+  "bluetooth": {
+    "format": "󰂯 {status}",
+    "format-disabled": "󰂲", // an icon for disabled
+    "format-off": "󰂲",
+    "format-connected": "󰂱 {device_alias}",
+    "format-connected-battery": "󰂱 {device_battery_percentage}%",
+    // "format-device-preference": [ "device1", "device2" ], // preference list
+    "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+    "on-click": "blueman-manager"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 Muted",
+    "format-icons": {
+      "default": [
+        "󰕿 ",
+        "󰖀 ",
+        "󰕾 "
+      ]
+    },
+    "on-click": "pavucontrol"
+  },
+  "network": {
+    "format-wifi": "  {essid} ",
+    "format-ethernet": "󰈀 Wired ",
+    "format-disconnected": "󰖪 Off",
+    "on-click": "kitty --title 'nmtui' nmtui "
+  },
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󱐋 {capacity}%",
+    "format-icons": [
+      " ",
+      "󰪞 ", // 0%  (Empty)
+      "󰪟 ", // 10% 
+      "󰪠 ", // 20%
+      "󰪡 ", // 30%
+      "󰪢 ", // 40%
+      "󰪣 ", // 50%
+      "󰪤 ", // 60%
+      "󰪥 " // 70%
+    ]
+    //  "format-icons": [
+    //       "󰂎",
+    //       "󰁺",
+    //       "󰁻",
+    //       "󰁼",
+    //       "󰁽",
+    //       "󰁾",
+    //       "󰁿",
+    //       "󰂀",
+    //       "󰂁",
+    //       "󰂂",
+    //       "󰁹"
+    //    
+    //     ]
+  },
+  "tray": {
+    "spacing": 10
+  },
+  "cffi/niri-taskbar": {
+    "module_path": "/home/yash/apps/niri-taskbar/libniri_taskbar.so",
+  },
+  "custom/caffeine": {
+    "exec": "~/.config/niri/scripts/caffeine-status.sh",
+    "return-type": "json",
+    "interval": 100,
+    "signal": 9,
+    "on-click": "~/.config/niri/scripts/toggle-caffeine.sh",
+    "format": "{icon}",
+    "format-icons": {
+      "activated": " ",
+      "deactivated": "󰒲 "
+    }
+  },
+  "custom/powermode": {
+    "exec": "~/.config/niri/scripts/power-mode-status.sh",
+    "return-type": "json",
+    "interval": 100,
+    "signal": 10,
+    "on-click": "~/.config/niri/scripts/power-profile.sh",
+    "format": "{icon}",
+    "format-icons": {
+      "performance": "󰓅 ",
+      "balanced": "󰾅 ",
+      "quiet": "󰾆 "
+    }
+  },
+  "custom/backlight": {
+    "exec": "~/.config/niri/scripts/backlight-status.sh",
+    "return-type": "json",
+    "interval": 100,
+    "signal": 11,
+    "on-click": "~/.config/niri/scripts/backlight.sh",
+    "format": "{icon}",
+    "format-icons": {
+      "on": "󰌌 ",
+      "off": " "
+    }
+  },
+  "custom/hotspot": {
+    "return-type": "json",
+    "exec": "~/.config/niri/scripts/hotspot.sh",
+    "on-click": "~/.config/niri/scripts/hotspot.sh --toggle",
+    "signal": 8,
+    "interval": 5,
+    "format": "{}",
+  },
+  "custom/separator": {
+    "format": "|",
+    "tooltip": false
+  },
+  "custom/swaync": {
+    "format": "󰂚 ",
+    "on-click": "/home/yash/.config/niri/scripts/mako-menu.sh",
+    "tooltip": false
+  },
+  "custom/powerbutton": {
+    "format": " ",
+    "tooltip": false,
+    "on-click": "systemctl poweroff",
+    "on-click-right": "systemctl reboot"
+  }
+}

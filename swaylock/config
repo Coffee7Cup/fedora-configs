@@ -1,0 +1,33 @@
+# General Settings
+image=/home/yash/wallpapers/wallpaper11.jpeg
+scaling=fill
+indicator-radius=120
+indicator-thickness=15
+indicator-caps-lock
+show-failed-attempts
+font=Sans
+font-size=30
+
+# Inside Circle (00000000 = Fully Transparent)
+inside-color=ff000000
+inside-ver-color=00000000
+inside-wrong-color=00000000
+inside-clear-color=00000000
+inside-caps-lock-color=00000000
+
+# Ring Colors (RRGGBBAA)
+ring-color=ffffff88
+ring-ver-color=00f5ff
+ring-wrong-color=ff0000
+ring-clear-color=ffa500
+ring-caps-lock-color=ff00ff
+
+# Text and Highlights
+key-hl-color=00f5ff
+bs-hl-color=ff0000
+text-color=ffffffff
+text-ver-color=00f5ff
+text-wrong-color=ff0000
+
+# Layout
+line-uses-ring
